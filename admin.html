@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Manage Projects</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">Admin</h1>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Manage Projects</h2>
+    <p class="project-meta">Projects are saved to your browser's <strong>localStorage</strong>. Use export/import to back them up.</p>
+
+    <section style="display:grid;gap:1rem;grid-template-columns:1fr 320px;align-items:start">
+      <div>
+        <form id="admin-form">
+          <label>Title <input name="title" required></label>
+          <label>Description <textarea name="desc" rows="4" required></textarea></label>
+          <label>Image URL <input name="img" placeholder="assets/project-1.svg"></label>
+          <label>Link <input name="link" placeholder="project1.html"></label>
+          <label>Tech (comma separated) <input name="tech"></label>
+          <div class="form-actions">
+            <button type="submit" class="btn">Save</button>
+            <button type="button" id="cancel-edit" class="btn" style="background:#64748b;margin-left:0.5rem;">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <aside>
+        <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem">
+          <button id="export-json" class="btn">Export JSON</button>
+          <label class="btn" style="display:inline-flex;align-items:center;gap:0.5rem"><input id="import-file" type="file" accept="application/json" style="display:none">Import</label>
+        </div>
+        <div id="admin-list"></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> Your Name</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      const form = document.getElementById('admin-form');
+      const list = document.getElementById('admin-list');
+      const exportBtn = document.getElementById('export-json');
+      const importInput = document.getElementById('import-file');
+      const cancelBtn = document.getElementById('cancel-edit');
+      let editingId = null;
+
+      function renderAdmin(){
+        const projects = getProjects() || [];
+        if(projects.length===0) list.innerHTML = '<p class="form-status">No projects yet.</p>';
+        else list.innerHTML = projects.map(p=>`
+          <div style="border:1px solid rgba(255,255,255,0.03);padding:0.5rem;border-radius:6px;margin-bottom:0.5rem">
+            <strong>${p.title}</strong>
+            <div style="color:var(--muted);font-size:0.9rem">${p.tech?p.tech.join(', '):''}</div>
+            <div style="margin-top:0.5rem;display:flex;gap:0.5rem">
+              <button data-id="${p.id}" class="edit btn" style="background:#0ea5a4">Edit</button>
+              <button data-id="${p.id}" class="delete btn" style="background:#ef4444">Delete</button>
+            </div>
+          </div>
+        `).join('');
+
+        // attach listeners
+        Array.from(list.querySelectorAll('.edit')).forEach(b=>b.addEventListener('click', e=>{
+          const id = Number(e.currentTarget.getAttribute('data-id'));
+          const p = (getProjects()||[]).find(x=>x.id===id);
+          if(!p) return;
+          form.title.value = p.title||'';
+          form.desc.value = p.desc||'';
+          form.img.value = p.img||'';
+          form.link.value = p.link||'';
+          form.tech.value = p.tech? p.tech.join(', ') : '';
+          editingId = id;
+        }));
+
+        Array.from(list.querySelectorAll('.delete')).forEach(b=>b.addEventListener('click', e=>{
+          const id = Number(e.currentTarget.getAttribute('data-id'));
+          if(confirm('Delete this project?')){
+            deleteProject(id);
+            renderAdmin();
+          }
+        }));
+      }
+
+      form.addEventListener('submit', e=>{
+        e.preventDefault();
+        const data = new FormData(form);
+        const proj = {
+          title: data.get('title'),
+          desc: data.get('desc'),
+          img: data.get('img'),
+          link: data.get('link'),
+          tech: data.get('tech')? data.get('tech').split(',').map(s=>s.trim()).filter(Boolean):[]
+        };
+        if(editingId){
+          updateProject(editingId, proj);
+          editingId = null;
+        } else {
+          addProject(proj);
+        }
+        form.reset();
+        renderAdmin();
+      });
+
+      cancelBtn.addEventListener('click', ()=>{ editingId=null; form.reset(); });
+
+      exportBtn.addEventListener('click', ()=>{ exportProjects(); });
+
+      importInput.addEventListener('change', async (e)=>{
+        const f = e.target.files[0];
+        if(!f) return;
+        const txt = await f.text();
+        if(importProjects(txt)){
+          alert('Imported projects');
+          renderAdmin();
+        } else alert('Failed to import');
+      });
+
+      renderAdmin();
+    })();
+  </script>
+</body>
+</html>

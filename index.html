@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio — Your Name</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">Your Name</h1>
+      <nav class="nav" id="nav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h2>Hi — I'm Your Name</h2>
+        <p class="lead">I build thoughtful web experiences. Frontend, design systems, and small backend APIs.</p>
+        <p><a class="btn" href="#projects">See my work</a></p>
+      </div>
+    </section>
+
+    <section id="about" class="about container">
+      <h3>About</h3>
+      <p>Short bio: mention your skills, focus areas, and what you're looking for.</p>
+    </section>
+
+    <section id="projects" class="projects container">
+      <h3>Projects</h3>
+      <div class="grid">
+        <article class="card">
+          <a class="project-link" href="project1.html">
+            <img src="assets/project-1.svg" alt="Project One screenshot" class="thumb">
+            <h4>Project One</h4>
+          </a>
+          <p>Single-page app demonstrating responsive UI and small JS utilities. Tech: HTML, CSS, vanilla JS.</p>
+          <p><a href="project1.html" class="link">View details</a></p>
+        </article>
+        <article class="card">
+          <img src="assets/project-2.svg" alt="Project Two screenshot" class="thumb">
+          <h4>Project Two</h4>
+          <p>Design system prototype and component library samples.</p>
+          <p><a href="#" class="link">View details</a></p>
+        </article>
+        <article class="card">
+          <h4>Project Three</h4>
+          <p>CLI tools and small backend helpers (link coming soon).</p>
+          <p><a href="#" class="link">View details</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="contact container">
+      <h3>Contact</h3>
+      <form id="contact-form">
+        <label>
+          Name
+          <input type="text" name="name" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Send</button>
+        </div>
+        <p id="form-status" class="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> Your Name — Built with care.</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Project One",
+    "desc": "Single-page app demonstrating responsive UI and small JS utilities.",
+    "img": "assets/project-1.svg",
+    "link": "project1.html",
+    "tech": ["HTML","CSS","JS"]
+  },
+  {
+    "id": 2,
+    "title": "Project Two",
+    "desc": "Design system prototype and component library samples.",
+    "img": "assets/project-2.svg",
+    "link": "#",
+    "tech": ["Design","Prototype"]
+  },
+  {
+    "id": 3,
+    "title": "Project Three",
+    "desc": "CLI tools and small backend helpers.",
+    "img": "",
+    "link": "#",
+    "tech": ["Tools"]
+  }
+]
